@@ -7,7 +7,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-import schedule
+#import schedule
 import time
 import os
 
@@ -52,13 +52,13 @@ def backup_db():
             subprocess.run(['rclone', '-v', '--config', '/notfound', 'moveto', output, f'remote:{remote_folder}/{ts}/{database}.sql'], check=True)
 
 if __name__ == '__main__':
-    #backup_db()
+    backup_db()
     #exit(0)
     #schedule.every(10).seconds.do(job_with_argument, name="Peter")
     #schedule.every(10).seconds.do(backup_db)
 
-    schedule.every().day.at("11:30", "Etc/UTC").do(backup_db)
+    # schedule.every().day.at("11:30", "Etc/UTC").do(backup_db)
 
-    while True:
-        schedule.run_pending()
-        time.sleep(1)
+    # while True:
+    #     schedule.run_pending()
+    #     time.sleep(1)
