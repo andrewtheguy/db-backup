@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  GHCR_IMAGE: ghcr.io/andrewtheguy/pg_backup
+  GHCR_IMAGE: ghcr.io/andrewtheguy/db-backup
 
 jobs:
   prepare:

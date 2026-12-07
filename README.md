@@ -1,10 +1,10 @@
-# db_backup
+# db-backup
 
 Docker images for backing up MongoDB and PostgreSQL and shipping the dumps to an rclone remote.
 
 ## Repo layout
 - `mongo/`: MongoDB backup worker (image: `ghcr.io/andrewtheguy/db_backup`)
-- `postgres/`: PostgreSQL backup worker (image: `ghcr.io/andrewtheguy/pg_backup`)
+- `postgres/`: PostgreSQL backup worker (image: `ghcr.io/andrewtheguy/db-backup`)
 
 ## Prerequisites
 - Docker (with `buildx` if you plan to build/push the MongoDB worker)
@@ -55,7 +55,7 @@ docker run --rm \
   -e PGUSER=backup \
   -e PGPASSWORD=secret \
   -v $(pwd)/rclone.conf:/notfound:ro \
-  ghcr.io/andrewtheguy/pg_backup
+  ghcr.io/andrewtheguy/db-backup
 ```
 
 ### Output path
@@ -76,9 +76,9 @@ gh workflow run release.yml --ref main
 ```
 
 It builds linux/amd64 and linux/arm64 on native runners, pushes
-`ghcr.io/andrewtheguy/pg_backup:v<version>` (and `latest` from `main`), and creates the
+`ghcr.io/andrewtheguy/db-backup:v<version>` (and `latest` from `main`), and creates the
 `v<version>` release. The image's `org.opencontainers.image.source` label links the package
-to this repository. To build locally: `docker build -t pg_backup postgres`.
+to this repository. To build locally: `docker build -t db-backup postgres`.
 
 ### MongoDB worker
 `mongo/build.sh` wraps `docker buildx bake`:

@@ -2,7 +2,7 @@ FROM docker.io/rclone/rclone:1.66 AS rclone
 
 FROM docker.io/library/python:3.12-slim-bookworm
 
-LABEL org.opencontainers.image.source=https://github.com/andrewtheguy/db_backup
+LABEL org.opencontainers.image.source=https://github.com/andrewtheguy/db-backup
 
 # Set environment variables to reduce output from debconf
 ENV DEBIAN_FRONTEND=noninteractive
