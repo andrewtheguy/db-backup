@@ -1,18 +1,11 @@
-[tool.poetry]
+[project]
 name = "pg-backup"
 version = "0.1.0"
-description = ""
-authors = ["Your Name <you@example.com>"]
-readme = "README.md"
-package-mode = false
+description = "Dump every PostgreSQL database and move the dumps to an rclone remote"
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv>=1.0.1",
+]
 
-[tool.poetry.dependencies]
-python = "^3.12"
-#schedule = "^1.2.2"
-python-dotenv = "^1.0.1"
-pytz = "^2024.1"
-
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[tool.uv]
+package = false

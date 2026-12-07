@@ -7,7 +7,7 @@ Docker images for backing up MongoDB and PostgreSQL and shipping the dumps to an
 - `postgres/`: PostgreSQL backup worker (image: `ghcr.io/andrewtheguy/pg_backup`)
 
 ## Prerequisites
-- Docker (with `buildx` if you plan to build/push)
+- Docker (with `buildx` if you plan to build/push the MongoDB worker)
 - An rclone config file with the required remote(s)
 - Database credentials via environment variables
 
@@ -64,11 +64,27 @@ remote:<PGBACKUPDIR>/YYYY/MM/DD/HH_MM_SS/<database>.sql
 ```
 
 ## Building and publishing
-Each worker directory has a `build.sh` wrapper for `docker buildx bake`:
+
+### PostgreSQL worker
+Dependencies are managed with uv (`postgres/pyproject.toml` and `postgres/uv.lock`). Releases
+are built on GitHub: bump `version` in `postgres/pyproject.toml` (and run `uv lock` in
+`postgres/`), merge to `main`, then run the **Release pg_backup (Manual)** workflow from the
+Actions tab or with:
+
+```sh
+gh workflow run release-pg-backup.yml --ref main
+```
+
+It builds linux/amd64 and linux/arm64 on native runners, pushes
+`ghcr.io/andrewtheguy/pg_backup:v<version>` (and `latest` from `main`), and creates the
+`v<version>` release. The image's `org.opencontainers.image.source` label links the package
+to this repository. To build locally: `docker build -t pg_backup postgres`.
+
+### MongoDB worker
+`mongo/build.sh` wraps `docker buildx bake`:
 
 ```bash
 cd mongo && ./build.sh
-cd ../postgres && ./build.sh
 ```
 
 You can also override the tag by setting `TAG` when running `docker buildx bake -f docker-bake.hcl image-all`.
