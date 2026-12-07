@@ -100,21 +100,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # buildx imagetools, not docker manifest: each per-arch tag the runners'
+      # Docker pushes is itself a manifest list (it carries attestations),
+      # which docker manifest create refuses.
       - name: Create and push multi-arch manifest
         run: |
           TAG=${{ needs.prepare.outputs.tag }}
-          docker manifest create ${{ env.GHCR_IMAGE }}:${TAG} \
-            ${{ env.GHCR_IMAGE }}:${TAG}-x86_64 \
-            ${{ env.GHCR_IMAGE }}:${TAG}-arm64
-          docker manifest push ${{ env.GHCR_IMAGE }}:${TAG}
-
+          TAGS=(-t "${{ env.GHCR_IMAGE }}:${TAG}")
           # Only tag as latest on non-prerelease (main branch) builds
           if [ "${{ needs.prepare.outputs.is_prerelease }}" = "false" ]; then
-            docker manifest create ${{ env.GHCR_IMAGE }}:latest \
-              ${{ env.GHCR_IMAGE }}:${TAG}-x86_64 \
-              ${{ env.GHCR_IMAGE }}:${TAG}-arm64
-            docker manifest push ${{ env.GHCR_IMAGE }}:latest
+            TAGS+=(-t "${{ env.GHCR_IMAGE }}:latest")
           fi
+          docker buildx imagetools create "${TAGS[@]}" \
+            ${{ env.GHCR_IMAGE }}:${TAG}-x86_64 \
+            ${{ env.GHCR_IMAGE }}:${TAG}-arm64
 
       # After the image, so a tag exists only for a published image.
       - name: Create release
