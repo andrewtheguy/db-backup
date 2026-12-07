@@ -3,7 +3,7 @@ name: Release (Manual)
 on:
   workflow_dispatch:
 
-# The tag comes from postgres/pyproject.toml inside the run, so serialize all
+# The tag comes from pyproject.toml inside the run, so serialize all
 # releases: a queued run then sees the tag the previous one created and stops.
 concurrency:
   group: release
@@ -31,9 +31,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' postgres/pyproject.toml | head -n 1)
+          VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml | head -n 1)
           if [ -z "$VERSION" ]; then
-            echo "Could not determine version from postgres/pyproject.toml" >&2
+            echo "Could not determine version from pyproject.toml" >&2
             exit 1
           fi
 
@@ -41,7 +41,7 @@ jobs:
           echo "Release tag: ${TAG}"
 
           if gh api "repos/${GH_REPO}/git/ref/tags/${TAG}" >/dev/null 2>&1; then
-            echo "Tag ${TAG} already exists. Bump the version in postgres/pyproject.toml before releasing." >&2
+            echo "Tag ${TAG} already exists. Bump the version in pyproject.toml before releasing." >&2
             exit 1
           fi
 
@@ -82,7 +82,7 @@ jobs:
       - name: Build and push Docker image
         run: |
           TAG=${{ needs.prepare.outputs.tag }}
-          docker build -t ${{ env.GHCR_IMAGE }}:${TAG}-${{ matrix.arch }} postgres
+          docker build -t ${{ env.GHCR_IMAGE }}:${TAG}-${{ matrix.arch }} .
           docker push ${{ env.GHCR_IMAGE }}:${TAG}-${{ matrix.arch }}
 
   release:
