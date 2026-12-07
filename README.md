@@ -68,11 +68,11 @@ remote:<PGBACKUPDIR>/YYYY/MM/DD/HH_MM_SS/<database>.sql
 ### PostgreSQL worker
 Dependencies are managed with uv (`postgres/pyproject.toml` and `postgres/uv.lock`). Releases
 are built on GitHub: bump `version` in `postgres/pyproject.toml` (and run `uv lock` in
-`postgres/`), merge to `main`, then run the **Release pg_backup (Manual)** workflow from the
+`postgres/`), merge to `main`, then run the **Release (Manual)** workflow from the
 Actions tab or with:
 
 ```sh
-gh workflow run release-pg-backup.yml --ref main
+gh workflow run release.yml --ref main
 ```
 
 It builds linux/amd64 and linux/arm64 on native runners, pushes

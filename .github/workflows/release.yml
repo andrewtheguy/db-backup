@@ -1,4 +1,4 @@
-name: Release pg_backup (Manual)
+name: Release (Manual)
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
 # The tag comes from postgres/pyproject.toml inside the run, so serialize all
 # releases: a queued run then sees the tag the previous one created and stops.
 concurrency:
-  group: release-pg-backup
+  group: release
   cancel-in-progress: false
 
 permissions:
@@ -124,6 +124,6 @@ jobs:
         run: |
           gh release create "${{ needs.prepare.outputs.tag }}" \
             --target "${{ github.sha }}" \
-            --title "pg_backup ${{ needs.prepare.outputs.tag }}" \
+            --title "${{ needs.prepare.outputs.tag }}" \
             --generate-notes \
             ${{ needs.prepare.outputs.is_prerelease == 'true' && '--prerelease' || '' }}
